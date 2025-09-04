@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>English janala</title>
+   <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
+
+   <!-- STYLE LINKS -->
+   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   <link rel="stylesheet" href="tailwind.style.css">
+
+   <!-- FONT ICON -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+   <header>
+      <!-- NAVBAR SECTION -->
+      <nav class=" bg-[#badeff42] shadow-sm">
+         <div class="navbar container mx-auto flex flex-col items-center justify-between gap-5 md:gap-0 md:flex-row">
+            <div class="flex-1">
+               <a class="text-xl flex items-center">
+                  <span class="font-semibold text-xl text-[#18181B] poppins">English</span>
+                  <img class="w-[40px] h-[40px]" src="./assets/logo.png" alt="">
+                  <span class="font-semibold text-xl text-[#18181B] tiro">জানালা</span>
+               </a>
+            </div>
+            <div class="flex-none">
+               <ul class="menu menu-horizontal px-1 gap-4">
+                  <li><button class="btn btn-outline btn-primary text-sm font-semibold poppins flex gap-[5.5px]"><i
+                           class="fa-solid fa-circle-question"></i> FAQ</button></li>
+                  <li><button class="btn btn-outline btn-primary text-sm font-semibold poppins flex gap-[5.5px]"><i
+                           class="fa-solid fa-book-open"></i> Learn</button></li>
+                  <li><button class="btn btn-outline btn-primary text-sm font-semibold poppins flex gap-[5.5px]"><i
+                           class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                  </li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+
+      <!-- BANNER SECTION -->
+      <section id="banner" class="mt-[50px] mb-[83px]">
+         <div class="container mx-auto flex flex-col-reverse md:flex-row justify-between items-center">
+            <div class="w-full max-w-[727px] text-center md:text-left">
+               <h1 class="poppins font-bold text-5xl text-[#00BCFF]">English <span class="text-[#18181B]">is
+                     Easy!!</span></h1>
+               <p class="text-[#18181B] font-medium text-2xl mt-6 mb-7">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি
+                  যদি নতুন
+                  হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের
+                  Interactive Lessons
+                  আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+               <form action="#" novalidate class="py-3 space-y-5">
+                  <input type="text" placeholder="Enter Your Name" class="input w-3/4" />
+                  <input type="password" placeholder="Enter Your Password" class="input w-3/4" />
+                  <button class="btn btn-primary block mx-auto md:mx-0">Get Started</button>
+               </form>
+            </div>
+            <div class="w-full max-w-[734px]">
+               <img src="./assets/hero-student.png" alt="">
+            </div>
+         </div>
+      </section>
+   </header>
+
+   <section class="my-[200px]">
+      <div class="container mx-auto">
+         <h2 class="poppins font-bold text-4xl text-[#00BCFF] text-center">Let's <span class="text-[#18181B]"> Learn
+               Vocabularies</span></h2>
+         <div id="lesson-container" class="flex flex-wrap items-center justify-center my-[40px] gap-5">
+
+         </div>
+         <div id="lesson-data-container"
+            class="text-center bg-[#F8F8F8] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] p-[30px] rounded-3xl">
+            <div class="col-span-full py-[34px]">
+               <p class="text-sm text-[#79716B] font-normal hind">আপনি এখনো কোন Lesson Select করেন নি</p>
+               <h3 class="font-medium text-[35px] text-[#292524] hind mt-3">একটি Lesson Select করুন।</h3>
+            </div>
+         </div>
+      </div>
+
+      <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+         <div class="modal-box">
+            <div id="details-body">
+               <div>
+
+               </div>
+            </div>
+            <div class="modal-action">
+               <form method="dialog">
+                  <!-- if there is a button in form, it will close the modal -->
+                  <button class="btn">Close</button>
+               </form>
+            </div>
+         </div>
+      </dialog>
+   </section>
+   <script src="main.js"></script>
+</body>
+
+</html>
