@@ -20,6 +20,7 @@ let displayLevels = levels => {
 };
 
 let lessonBtn = id => {
+  loadingLoad(true);
   fetch(`https://openapi.programming-hero.com/api/level/${id}`)
     .then(res => res.json())
     .then(data => {
@@ -31,6 +32,12 @@ let lessonBtn = id => {
       levelBtn.classList.add('active');
     });
 };
+
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = 'en-EN'; // English
+  window.speechSynthesis.speak(utterance);
+}
 
 let displayLesson = lessons => {
   let lessonDataContainer = document.getElementById('lesson-data-container');
@@ -53,6 +60,7 @@ let displayLesson = lessons => {
       <h3 class="font-medium text-[35px] text-[#292524] hind">নেক্সট Lesson এ যান</h3>
      `;
     lessonDataContainer.appendChild(lessonCard);
+    loadingLoad(false);
   }
 
   lessons.forEach(lesson => {
@@ -87,7 +95,9 @@ let displayLesson = lessons => {
          })" class="w-[56px] h-[56px] py-4 bg-[#1A91FF10] rounded-lg cursor-pointer">
             <i class="fa-solid fa-circle-info text-2xl text-[#374957]"></i>
          </div>
-         <div class="w-[56px] h-[56px] py-4 bg-[#1A91FF10] rounded-lg cursor-pointer">
+         <div onclick="pronounceWord('${
+           lesson.word
+         }')" class="w-[56px] h-[56px] py-4 bg-[#1A91FF10] rounded-lg cursor-pointer">
             <i class="fa-solid fa-volume-high text-2xl text-[#374957]"></i>
          </div>
 
@@ -95,7 +105,21 @@ let displayLesson = lessons => {
      `;
 
     lessonDataContainer.appendChild(lessonCard);
+    loadingLoad(false);
   });
+};
+
+let loadingLoad = status => {
+  let loading = document.getElementById('loading');
+  let lessonDataContainer = document.getElementById('lesson-data-container');
+
+  if (status) {
+    loading.classList.remove('hidden');
+    lessonDataContainer.classList.add('hidden');
+  } else {
+    lessonDataContainer.classList.remove('hidden');
+    loading.classList.add('hidden');
+  }
 };
 
 let wordDetailsData = async id => {
@@ -104,6 +128,7 @@ let wordDetailsData = async id => {
   );
   let data = await response.json();
   displayDetails(data.data);
+  // loadingPopup(false);
 };
 
 let displayDetails = wordDetails => {
@@ -112,54 +137,62 @@ let displayDetails = wordDetails => {
   let detailsBody = document.getElementById('details-body');
   detailsBody.innerHTML = '';
 
-  //  {
-  //    "word": "Eager",
-  //    "meaning": "আগ্রহী",
-  //    "pronunciation": "ইগার",
-  //    "level": 1,
-  //    "sentence": "The kids were eager to open their gifts.",
-  //    "points": 1,
-  //    "partsOfSpeech": "adjective",
-  //    "synonyms": [
-  //    "enthusiastic",
-  //    "excited",
-  //    "keen"
-  //    ],
-  //    "id": 5
-  // }
   let details = document.createElement('div');
   details.classList.add('space-y-8');
   details.innerHTML = `
-      <h3 class="text-[36px] font-semibold text-black poppins">${
-        wordDetails.word
-      } (<i
-         class="fa-solid fa-microphone-lines"></i>
+  <h3 class="text-[36px] font-semibold text-black poppins">${
+    wordDetails.word
+  } (<i
+      class="fa-solid fa-microphone-lines"></i>
       :${wordDetails.pronunciation})</h3>
    <div class="space-y-[10px]">
-      <h4 class="text-[24px] font-semibold text-black poppins">Meaning</h4>
-      <p class="text-[24px] font-medium text-black hind">${
-        wordDetails.meaning
-      }</p>
-   </div>
-   <div class="space-y-[10px]">
-      <h4 class="text-[24px] font-semibold text-black poppins">Example</h4>
-      <p class="text-[24px] font-normal text-black poppins">${
-        wordDetails.sentence
-      }</p>
-   </div>
-   <div class="space-y-[10px]">
-      <h4 class="text-[24px] font-medium text-black hind">সমার্থক শব্দ গুলো</h4>
-      <div class="flex gap-3">
-         ${wordDetails.synonyms
-           .map(i => {
-             return `<button class="py-[6px] px-5 bg-[#EDF7FF] poppins font-normal text-xl text-black rounded-lg">
-               ${i}
-             </button>`;
-           })
-           .join('')}
+   <h4 class="text-[24px] font-semibold text-black poppins">Meaning</h4>
+   <p class="text-[24px] font-medium text-black hind">${wordDetails.meaning}</p>
+    </div>
+    <div class="space-y-[10px]">
+    <h4 class="text-[24px] font-semibold text-black poppins">Example</h4>
+    <p class="text-[24px] font-normal text-black poppins">${
+      wordDetails.sentence
+    }</p>
+    </div>
+    <div class="space-y-[10px]">
+    <h4 class="text-[24px] font-medium text-black hind">সমার্থক শব্দ গুলো</h4>
+    <div class="flex gap-3">
+    ${wordDetails.synonyms
+      .map(i => {
+        return `<button class="py-[6px] px-5 bg-[#EDF7FF] poppins font-normal text-xl text-black rounded-lg">
+        ${i}
+        </button>`;
+      })
+      .join('')}
       </div>
-   </div>
-   `;
+      </div>
+      `;
 
   detailsBody.appendChild(details);
 };
+
+// Search functionality
+document.getElementById('search-btn').addEventListener('click', () => {
+  loadingLoad(true);
+  let searchInput = document.getElementById('search-input');
+  let searchValue = searchInput.value.toLowerCase();
+
+  fetch('https://openapi.programming-hero.com/api/words/all')
+    .then(res => res.json())
+    .then(data => {
+      let dataList = data.data;
+      let filterSearch = dataList.filter(i =>
+        i.word.toLowerCase().includes(searchValue)
+      );
+      if (filterSearch.length === 0) {
+        no_search.showModal();
+        loadingLoad(false);
+        return;
+      }
+      displayLesson(filterSearch);
+      loadingLoad(false);
+    });
+
+  searchInput.value = '';
+});

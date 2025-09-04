@@ -75,6 +75,21 @@
          <div id="lesson-container" class="flex flex-wrap items-center justify-center my-[40px] gap-5">
 
          </div>
+
+         <div class="join flex justify-center items-center">
+            <div>
+               <label class="input input-primary validator join-item">
+                  <i class="fa-solid fa-magnifying-glass text-primary opacity-50"></i>
+                  <input id="search-input" class="font-semibold" type="text" placeholder="Enter search keyword" />
+               </label>
+            </div>
+            <button id="search-btn" class="btn btn-primary join-item">searcg</button>
+         </div>
+
+         <div id="loading" class="py-10 text-center mb-[56px] hidden">
+            <span class="loading loading-spinner loading-xl text-primary"></span>
+         </div>
+
          <div id="lesson-data-container"
             class="text-center bg-[#F8F8F8] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] p-[30px] rounded-3xl">
             <div class="col-span-full py-[34px]">
@@ -87,14 +102,29 @@
       <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
          <div class="modal-box">
             <div id="details-body">
-               <div>
 
-               </div>
             </div>
             <div class="modal-action">
                <form method="dialog">
                   <!-- if there is a button in form, it will close the modal -->
-                  <button class="btn">Close</button>
+                  <button class="btn btn-primary">Close</button>
+               </form>
+            </div>
+         </div>
+      </dialog>
+
+      <dialog id="no_search" class="modal modal-bottom sm:modal-middle">
+         <div class="modal-box">
+
+            <div id="search"
+               class="col-span-full py-[34px] text-center  space-y-3 flex flex-col justify-center items-center">
+               <img class=" w-[96px] h-[96px]" src="./assets/alert-error.png" alt="">
+               <h3 class="font-medium text-[35px] text-[#292524] hind">No Data Find</h3>
+            </div>
+            <div class="modal-action">
+               <form method="dialog">
+                  <!-- if there is a button in form, it will close the modal -->
+                  <button class="btn btn-primary">Close</button>
                </form>
             </div>
          </div>
